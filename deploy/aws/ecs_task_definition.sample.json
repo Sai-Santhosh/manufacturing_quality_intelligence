@@ -1,0 +1,20 @@
+{
+  "family": "mqi-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "containerDefinitions": [
+    {
+      "name": "mqi-api",
+      "image": "<YOUR_ECR_IMAGE_URI>",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 8000, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "PYTHONPATH", "value": "/app/src" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+project:
+  name: battery-mfg-quality-intelligence
+  run_name: bosch-run
+
+paths:
+  data_root: data
+  raw_bosch_dir: data/raw/bosch
+  artifacts_dir: artifacts
+  models_dir: models
+  mlflow_tracking_uri: file:./mlruns
+
+dataset:
+  mode: bosch
+  date_csv: data/raw/bosch/train_date.csv
+  numeric_csv: data/raw/bosch/train_numeric.csv
+
+training:
+  chunksize: 100000
+  sample_frac_for_fs: 0.05
+  importance_threshold: 0.005
+  cv_folds: 3
+  random_state: 42
+
+model:
+  type: xgboost
+  params:
+    n_estimators: 600
+    max_depth: 3
+    learning_rate: 0.05
+    subsample: 0.9
+    colsample_bytree: 0.4
+    reg_lambda: 1.0
+    min_child_weight: 1.0
+    tree_method: hist
+    eval_metric: auc
